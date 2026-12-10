@@ -31,7 +31,7 @@ func blank(_hello := 0) -> void:
 	pass
 
 func set_value(value_name := "", value := 0) -> void:
-	{
+	var setters := {
 		"master": master_changed,
 		"music": music_changed,
 		"sfx": sfx_changed,
@@ -41,4 +41,7 @@ func set_value(value_name := "", value := 0) -> void:
 		"extra_sfx": extra_sfx_changed,
 		"pause_bgm": pause_bgm_changed,
 		"menu_bgm": menu_bgm_changed
-	}[value_name].call(value)
+	}
+	# Settings files from other versions can hold keys this one doesn't know.
+	if setters.has(value_name):
+		setters[value_name].call(value)

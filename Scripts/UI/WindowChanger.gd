@@ -77,7 +77,7 @@ func set_window_size(value := []) -> void:
 	get_window().move_to_center()
 
 func set_value(value_name := "", value = null) -> void:
-	{
+	var setters := {
 		"mode": window_mode_changed,
 		"multiplier": window_multiplier_changed,
 		"size": window_size_changed,
@@ -90,4 +90,7 @@ func set_value(value_name := "", value = null) -> void:
 		"hud_style": hud_style_changed,
 		"frame_limit": frame_limit_changed,
 		"window_size": set_window_size
-	}[value_name].call(value)
+	}
+	# Settings files from other versions can hold keys this one doesn't know.
+	if setters.has(value_name):
+		setters[value_name].call(value)

@@ -2,7 +2,11 @@
 class_name Enemy
 extends CharacterBody2D
 
+## direction: -1 or 1 for the side the enemy was hit from; STOMPED (0) for a stomp,
+## which spawns its own stomp gib instead of the death gib.
 signal killed(direction: int)
+
+const STOMPED := 0
 
 @export var on_screen_enabler: VisibleOnScreenNotifier2D = null
 @export var score_note_adder: ScoreNoteSpawner = null

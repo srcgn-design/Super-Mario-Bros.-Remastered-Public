@@ -113,7 +113,7 @@ func _ready() -> void:
 					primary_layer = 0
 			else:
 				primary_layer = 0
-		get_parent().move_child(self, 0)
+		get_parent().move_child.call_deferred(self, 0) # parent may still be adding children
 		Global.level_theme_changed.connect(update_visuals)
 		update_visuals()
 	handle_disco_visuals(1)

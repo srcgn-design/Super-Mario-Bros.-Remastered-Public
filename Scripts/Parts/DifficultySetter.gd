@@ -45,7 +45,7 @@ func physics_style_changed(new_value := 0):
 		player.apply_character_physics()
 
 func set_value(value_name := "", value := 0) -> void:
-	{
+	var setters := {
 		"damage_style": damage_style_changed,
 		"checkpoint_style": checkpoint_changed,
 		"inf_lives": inf_lives_changed,
@@ -56,4 +56,7 @@ func set_value(value_name := "", value := 0) -> void:
 		"extra_checkpoints": extra_checkpoints_changed,
 		"back_scroll": backscroll_changed,
 		"physics_style": physics_style_changed
-	}[value_name].call(value)
+	}
+	# Settings files from other versions can hold keys this one doesn't know.
+	if setters.has(value_name):
+		setters[value_name].call(value)

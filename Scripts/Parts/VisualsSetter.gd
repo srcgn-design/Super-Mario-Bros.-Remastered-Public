@@ -58,7 +58,7 @@ func extra_particles(new_value := 0) -> void:
 	Settings.file.visuals.extra_particles = new_value
 
 func set_value(value_name := "", value = null) -> void:
-	{
+	var setters := {
 		"parallax_style": parallax_style_changed,
 		"extra_bgs": extra_bgs_changed,
 		"liquid_style": liquid_style_changed,
@@ -76,4 +76,7 @@ func set_value(value_name := "", value = null) -> void:
 		"colour_pipes": colourful_pipes_changed,
 		"firebar_style": firebar_style_changed,
 		"extra_particles": extra_particles
-	}[value_name].call(value)
+	}
+	# Settings files from other versions can hold keys this one doesn't know.
+	if setters.has(value_name):
+		setters[value_name].call(value)

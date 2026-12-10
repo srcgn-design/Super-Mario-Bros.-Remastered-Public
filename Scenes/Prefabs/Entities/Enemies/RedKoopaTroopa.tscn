@@ -20,5 +20,3 @@ position = Vector2(-2, -2)
 
 [node name="BasicEnemyMovement" parent="." index="14" unique_id=1775651446 node_paths=PackedStringArray("ledge_detection_cast")]
 ledge_detection_cast = NodePath("../LedgeDetectionCast")
-
-[connection signal="block_bounced" from="BlockBouncingDetection" to="." method="block_bounced" unbinds=1]

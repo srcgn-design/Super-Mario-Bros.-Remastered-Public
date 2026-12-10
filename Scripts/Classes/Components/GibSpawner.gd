@@ -12,6 +12,8 @@ signal gib_about_to_spawn
 
 
 func summon_gib(direction := 1, play_sfx := play_death_sfx, override_gib_type := gib_type) -> void:
+	if direction == Enemy.STOMPED:
+		return # stomps call summon_gib themselves (see stomp_die)
 	gib_about_to_spawn.emit()
 	if play_sfx:
 		play_die_sfx()
@@ -44,7 +46,7 @@ func summon_poof() -> void:
 
 func stomp_die(player: Player, add_combo := true) -> void:
 	DiscoLevel.combo_amount += 1
-	owner.killed.emit("Hello")
+	owner.killed.emit(Enemy.STOMPED)
 	AudioManager.play_sfx("enemy_stomp", owner.global_position)
 	player.enemy_bounce_off(add_combo)
 	summon_gib(1, false, 1)

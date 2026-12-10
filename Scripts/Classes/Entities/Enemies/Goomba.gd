@@ -19,7 +19,7 @@ func _physics_process(_delta: float) -> void:
 		$Sprite.scale.x = direction
 
 func stomped_on(player: Player) -> void:
-	killed.emit("Hello")
+	killed.emit(Enemy.STOMPED)
 	AudioManager.play_sfx("enemy_stomp", global_position)
 	DiscoLevel.combo_amount += 1
 	player.enemy_bounce_off()
